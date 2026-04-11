@@ -87,7 +87,7 @@
 					if ($response == "CAPCHA_NOT_READY" || empty($response)) {
 						$starttime = microtime(true);
 						
-						$url = 'http://api.captchas.io/res.php?key='.$key.'&action=get&id=' . $recaptcha;
+						$url = 'https://api.captchas.io/res.php?key='.$key.'&action=get&id=' . $recaptcha;
 						$answer = trim(http_get($url));		
 
 						$endtime = microtime(true);
@@ -127,7 +127,7 @@
 				} else {
 					$starttime = microtime(true);				
 
-					$url = 'http://api.captchas.io/res.php?key='.$key.'&action=get&id=' . $recaptcha;
+					$url = 'https://api.captchas.io/res.php?key='.$key.'&action=get&id=' . $recaptcha;
 					$answer = trim(http_get($url));
 					
 					$endtime = microtime(true);
