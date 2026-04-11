@@ -51,7 +51,7 @@ class API {
 		);		
 		
 		$ch = curl_init();
-		curl_setopt($ch, CURLOPT_URL, 'http://api.captchas.io/in.php');
+		curl_setopt($ch, CURLOPT_URL, 'https://api.captchas.io/in.php');
 		curl_setopt($ch, CURLOPT_HEADER, FALSE);					
 		curl_setopt($ch, CURLOPT_AUTOREFERER, TRUE);	
 		curl_setopt($ch, CURLOPT_USERAGENT,  "Mozilla/5.0 (X11; U; Linux i686; en-US; rv:1.9.1a2pre) Gecko/2008073000 Shredder/3.0a2pre ThunderBrowse/3.2.1.8");
@@ -82,7 +82,7 @@ class API {
 		);		
 		
 		$ch = curl_init();
-		curl_setopt($ch, CURLOPT_URL, 'http://api.captchas.io/in.php');
+		curl_setopt($ch, CURLOPT_URL, 'https://api.captchas.io/in.php');
 		curl_setopt($ch, CURLOPT_HEADER, FALSE);					
 		curl_setopt($ch, CURLOPT_AUTOREFERER, TRUE);	
 		curl_setopt($ch, CURLOPT_USERAGENT,  "Mozilla/5.0 (X11; U; Linux i686; en-US; rv:1.9.1a2pre) Gecko/2008073000 Shredder/3.0a2pre ThunderBrowse/3.2.1.8");
@@ -106,9 +106,15 @@ class API {
 	}	
 	
 	function recaptcha($googlekey, $pageurl, $proxy = null, $proxytype = null, $version = 'v2', $action = 'verify', $invisble = '0', $min_score = '0.3') {
+		if ($version == 'v2') {
+			$method = 'recaptcha_vip_v2';
+		} else {
+			$method = 'userrecaptcha';
+		}
+		
 		$post = array(
 			'key' => $this->keys,
-			'method' => 'userrecaptcha',
+			'method' => $method,
 			'googlekey' => $googlekey,
 			'pageurl' => $pageurl,
 			'version' => $version,
@@ -120,7 +126,7 @@ class API {
 		);		
 		
 		$ch = curl_init();
-		curl_setopt($ch, CURLOPT_URL, 'http://api.captchas.io/in.php');
+		curl_setopt($ch, CURLOPT_URL, 'https://api.captchas.io/in.php');
 		curl_setopt($ch, CURLOPT_HEADER, FALSE);					
 		curl_setopt($ch, CURLOPT_AUTOREFERER, TRUE);	
 		curl_setopt($ch, CURLOPT_USERAGENT,  "Mozilla/5.0 (X11; U; Linux i686; en-US; rv:1.9.1a2pre) Gecko/2008073000 Shredder/3.0a2pre ThunderBrowse/3.2.1.8");
@@ -155,7 +161,7 @@ class API {
 		);		
 		
 		$ch = curl_init();
-		curl_setopt($ch, CURLOPT_URL, 'http://api.captchas.io/in.php');
+		curl_setopt($ch, CURLOPT_URL, 'https://api.captchas.io/in.php');
 		curl_setopt($ch, CURLOPT_HEADER, FALSE);					
 		curl_setopt($ch, CURLOPT_AUTOREFERER, TRUE);	
 		curl_setopt($ch, CURLOPT_USERAGENT,  "Mozilla/5.0 (X11; U; Linux i686; en-US; rv:1.9.1a2pre) Gecko/2008073000 Shredder/3.0a2pre ThunderBrowse/3.2.1.8");

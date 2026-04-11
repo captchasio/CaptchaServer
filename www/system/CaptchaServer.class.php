@@ -186,7 +186,7 @@ class CaptchaServer {
 		$postData['file']=$captcha;
 		
 		$ch = curl_init();
-		curl_setopt($ch,CURLOPT_URL,'http://' . $this->get_server_ip() . ':' . $this->get_server_port() . '/in.php');
+		curl_setopt($ch,CURLOPT_URL,'https://' . $this->get_server_ip() . ':' . $this->get_server_port() . '/in.php');
 		curl_setopt($ch,CURLOPT_HEADER,0);
 		curl_setopt($ch,CURLOPT_POST,1);
 		curl_setopt($ch,CURLOPT_HTTPHEADER,array('Content-Type: multipart/form-data'));
@@ -201,7 +201,7 @@ class CaptchaServer {
 		$_rest = explode("|", $_raw);
 		$id = trim($_rest[1]);    
 
-		$response = file_get_contents('http://' . $this->get_server_ip() . ':' . $this->get_server_port() . '/res.php?action=get&id='.$id.'&key=' . $this->get_key());
+		$response = file_get_contents('https://' . $this->get_server_ip() . ':' . $this->get_server_port() . '/res.php?action=get&id='.$id.'&key=' . $this->get_key());
 
 		$answer_raw = explode("|", $response);
 		$answer = trim($answer_raw[1]); 
